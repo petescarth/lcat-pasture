@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Grass Identification Key</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .key-card {
+            display: none;
+        }
+        .key-card.active {
+            display: block;
+        }
+        /* Simple fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+
+    <!-- Main Container -->
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="flex justify-center items-center gap-4">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-600"><path d="M2 22v-6l2-2 3 3 2-2 3 3 2-2 3 3 2-2v6H2z"></path><path d="M16 16s-2-3-4-3-4 3-4 3"></path><path d="M10 10s2-3 4-3 4 3 4 3"></path><path d="M16 22v-2"></path><path d="M8 22v-2"></path></svg>
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Interactive Grass ID Key</h1>
+            </div>
+            <p class="mt-2 text-lg text-gray-600">Follow the steps to identify your grass sample.</p>
+        </header>
+
+        <!-- Identification Area -->
+        <main id="keyArea" class="bg-white p-6 md:p-8 rounded-2xl shadow-lg min-h-[400px] flex flex-col justify-center relative">
+             <button id="backButton" onclick="goBack()" class="hidden absolute top-4 left-4 text-gray-500 hover:text-gray-800 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+             </button>
+            
+            <!-- Main Key: Start -->
+            <div id="mainKey" class="key-card active fade-in">
+                <h2 class="text-2xl font-semibold mb-2 text-green-700">Step 1: Check the Stem</h2>
+                <p class="mb-6 text-gray-600">Roll the main stem between your thumb and finger. What does it feel like?</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="showKey('key1Sedges')" class="w-full p-6 bg-green-50 hover:bg-green-100 text-green-800 rounded-lg shadow-sm text-left transition duration-300 ease-in-out transform hover:scale-105">
+                        <h3 class="font-bold text-lg mb-1">Triangular or Three-Sided</h3>
+                        <p class="text-sm">The stem has distinct edges and no nodes (lumps) along it.</p>
+                    </button>
+                    <button onclick="showKey('key2Grasses')" class="w-full p-6 bg-green-50 hover:bg-green-100 text-green-800 rounded-lg shadow-sm text-left transition duration-300 ease-in-out transform hover:scale-105">
+                        <h3 class="font-bold text-lg mb-1">Round or Flattened</h3>
+                        <p class="text-sm">The stem is smooth and has nodes (lumps) where leaves attach.</p>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Key 1: Sedges -->
+            <div id="key1Sedges" class="key-card">
+                <h2 class="text-2xl font-semibold mb-2 text-green-700">You have a Sedge!</h2>
+                <p class="mb-6 text-gray-600">Now, look at the seed head structure.</p>
+                <div class="space-y-3">
+                    <button onclick="showResult('cyperus')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">A distinct whorl (circle) of 2 or more leaves at its base, with seed clusters on stalks extending from this whorl.</button>
+                    <button onclick="showResult('fimbristylis')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seeds are held in distinct, cone-shaped clusters (spikelets) at the end of the stem or its branches.</button>
+                    <button onclick="showResult('cyperaceae')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">The seed head is an elaborate, "firework-like" explosion that doesn't match the above.</button>
+                </div>
+            </div>
+            
+            <!-- Key 2: Grasses -->
+            <div id="key2Grasses" class="key-card">
+                <h2 class="text-2xl font-semibold mb-2 text-green-700">You have a Grass!</h2>
+                <p class="mb-6 text-gray-600">What is the basic structure of the seed head? If no seed head is present, choose the last option.</p>
+                <div class="space-y-3">
+                    <button onclick="showKey('key3Panicle')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200"><strong class="text-green-700">Panicle:</strong> Open, feathery, or pyramid-shaped; branched branches.</button>
+                    <button onclick="showKey('key4Digitate')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200"><strong class="text-green-700">Digitate / Finger-like:</strong> Branches radiate from one point at the top of the stem.</button>
+                    <button onclick="showKey('key5Spike')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200"><strong class="text-green-700">Spike or Spike-like:</strong> Seeds are on a single central stem (e.g., rat's tail, bottle washer).</button>
+                    <button onclick="showKey('key6Unusual')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200"><strong class="text-green-700">Unusual / Clustered:</strong> Doesn't fit above (e.g., leafy cluster, barbed-wire, tangled spears).</button>
+                    <button onclick="showKey('key7Spinifex')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200"><strong class="text-green-700">Stiff & Sharp:</strong> The entire plant is a coarse, spiky tussock with sharp-tipped leaves.</button>
+                    <button onclick="showKey('key8Vegetative')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200"><strong class="text-green-700">No Seed Head Present:</strong> Identify using leaves, stems, and aroma.</button>
+                </div>
+            </div>
+
+            <!-- Add all other key cards here, following the pattern -->
+            <div id="key3Panicle" class="key-card">
+                 <h2 class="text-2xl font-semibold mb-2 text-green-700">Panicle Seed Head</h2>
+                 <p class="mb-6 text-gray-600">Examine the panicle more closely.</p>
+                 <div class="space-y-3">
+                     <button onclick="showResult('melinis_minutiflora')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Has a sticky sweet smell (molasses/cumin) when crushed; leaves feel sticky.</button>
+                     <button onclick="showResult('capillipedium_spicigerum')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Has a pleasant, fresh "medicinal" aroma when crushed.</button>
+                     <button onclick="showResult('melinis_repens')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Very fluffy and "cloud-like," colored red, pink, or silvery-white.</button>
+                     <button onclick="showResult('eragrostis')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed units have a distinct "herringbone" or "chevron" pattern.</button>
+                     <button onclick="showResult('megathyrsus_maximus')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">A very large (1-3m), robust, and leafy tussock with a large, dense panicle.</button>
+                     <button onclick="showResult('panicum')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Panicle is made of large, round or oblong seeds (not herringbone).</button>
+                     <button onclick="showResult('monachather_paradoxa')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed head has "oat-like" seeds that fall to leave two pointed, white husks.</button>
+                     <button onclick="showResult('eriachne')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seeds are in two boat-shaped husks that become stiff and papery and remain after seed fall.</button>
+                     <button onclick="showResult('sporobolus_caroli')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Panicle is very fine and delicate, in a pyramid shape.</button>
+                 </div>
+            </div>
+            
+            <div id="key4Digitate" class="key-card">
+                <h2 class="text-2xl font-semibold mb-2 text-green-700">Digitate (Finger-like) Seed Head</h2>
+                <p class="mb-6 text-gray-600">Observe the branches and leaves.</p>
+                <div class="space-y-3">
+                     <button onclick="showResult('chloris')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seeds are arranged on ONE SIDE ONLY of the branch.</button>
+                     <button onclick="showResult('bothriochloa')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Leaves have a strong GINGERY or CITRUS aroma when crushed.</button>
+                     <button onclick="showResult('dichanthium')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Leaves have NO GINGERY AROMA when crushed.</button>
+                     <button onclick="showResult('couch_grasses')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">A low, LAWN-FORMING grass with runners (stolons).</button>
+                     <button onclick="showResult('digitaria')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Branches have a subtle, but distinct, WAVY shape.</button>
+                     <button onclick="showResult('enteropogon')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Branches have ELONGATE seeds, each with TWO bristles (awns).</button>
+                     <button onclick="showResult('eulalia_aurea')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Branches are covered in dense, RUSTY-BROWN hairs.</button>
+                </div>
+            </div>
+
+            <div id="key5Spike" class="key-card">
+                 <h2 class="text-2xl font-semibold mb-2 text-green-700">Spike & Spike-like Seed Head</h2>
+                 <p class="mb-6 text-gray-600">What does the spike look like?</p>
+                 <div class="space-y-3">
+                     <button onclick="showResult('astrebla')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Large, robust tussock found almost exclusively on CRACKING CLAY soils.</button>
+                     <button onclick="showResult('enneapogon')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed head is a "bottle washer" shape.</button>
+                     <button onclick="showResult('cenchrus_ciliaris')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed head is a soft, "brushy" or "foxtail" spike.</button>
+                     <button onclick="showResult('sporobolus_rats_tail')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed head is a long, thin "rat's tail".</button>
+                     <button onclick="showResult('aristida')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Each seed has THREE long bristles (awns).</button>
+                     <button onclick="showResult('imperata_cylindrica')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed head is a fluffy, white, delicate cylinder.</button>
+                     <button onclick="showResult('tragus_australianus')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed head is a small spike of hard, oval BURRS.</button>
+                     <button onclick="showResult('dactyloctenium_radulans')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed head is a distinctive "button" shape.</button>
+                     <button onclick="showResult('thyridolepis_mitchelliana')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Seed head is a spike of white-haired, "beak-shaped" seeds.</button>
+                 </div>
+            </div>
+
+            <div id="key6Unusual" class="key-card">
+                 <h2 class="text-2xl font-semibold mb-2 text-green-700">Unusual / Clustered Seed Head</h2>
+                 <p class="mb-6 text-gray-600">Which description best matches your seed head?</p>
+                 <div class="space-y-3">
+                     <button onclick="showResult('cymbopogon_refractus')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Looks like "barbed wire," with seed clusters bent backwards.</button>
+                     <button onclick="showResult('cymbopogon_bombycinus')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Conspicuous white, fluffy seeds protruding from leafy sheaths (strong citronella smell).</button>
+                     <button onclick="showResult('iseilema')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">A flattened, leafy cluster, often with dark bristles extending from it.</button>
+                     <button onclick="showResult('themeda')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">A drooping collection of leafy clumps.</button>
+                     <button onclick="showResult('heteropogon_contortus')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Long (5-10cm), black, spear-like seeds that form tangled bunches.</button>
+                     <button onclick="showResult('heteropogon_triticeus')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Like Black Spear Grass, but much larger (1-1.6m tall) with longer seed heads.</button>
+                 </div>
+            </div>
+
+            <div id="key7Spinifex" class="key-card">
+                 <h2 class="text-2xl font-semibold mb-2 text-green-700">Spinifex</h2>
+                 <p class="mb-6 text-gray-600">Your plant is a coarse, dense tussock with stiff, pointed leaves. Are the leaves sticky?</p>
+                 <div class="space-y-3">
+                     <button onclick="showResult('triodia_hard')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">No, the leaves are stiff and lack a sticky resin.</button>
+                     <button onclick="showResult('triodia_soft')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Yes, the leaves are softer (but still stiff) and sticky from a resin.</button>
+                 </div>
+            </div>
+            
+            <div id="key8Vegetative" class="key-card">
+                 <h2 class="text-2xl font-semibold mb-2 text-green-700">Vegetative ID (No Seed Head)</h2>
+                 <p class="mb-6 text-gray-600">Which feature is most prominent?</p>
+                 <div class="space-y-3">
+                     <button onclick="showResult('couch_vegetative')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">A low-growing, spreading LAWN with runners.</button>
+                     <button onclick="showResult('aromatic_vegetative')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">A strong, distinct aroma when leaves are crushed (gingery, lemony, molasses).</button>
+                     <button onclick="showResult('imperata_cylindrica')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Long, rigid leaves with sharp tips and finely serrated edges that can cut skin.</button>
+                     <button onclick="showResult('keeled_vegetative')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">The base of the plant has flattened and "keeled" (folded) leaf sheaths.</button>
+                     <button onclick="showResult('alloteropsis_semialata')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">Has thick, SILKY leaf sheaths that extend several cm below the ground.</button>
+                     <button onclick="showResult('megathyrsus_maximus')" class="w-full p-4 bg-gray-50 hover:bg-gray-100 rounded-lg text-left transition duration-200">A large (1-3m), very robust, and very LEAFY tussock.</button>
+                 </div>
+            </div>
+
+            <!-- Result Card -->
+            <div id="resultCard" class="key-card text-left">
+                 <h2 id="resultScientificName" class="text-3xl font-bold text-green-700"></h2>
+                 <h3 id="resultCommonName" class="text-xl font-medium text-gray-600 mb-4"></h3>
+                 <p id="resultDescription" class="text-gray-700 whitespace-pre-line bg-gray-50 p-4 rounded-lg border"></p>
+                 <p class="mt-6 text-sm text-gray-500 text-center">This is the most likely identification based on your selections. Refer to the LCAT Pasture ID Guide for confirmation.</p>
+            </div>
+            
+        </main>
+        
+        <!-- Reset Button -->
+        <div class="text-center mt-6">
+            <button id="resetButton" onclick="resetKey()" class="hidden px-6 py-2 bg-gray-700 text-white font-semibold rounded-lg shadow-md hover:bg-gray-800 transition duration-300">
+                Start Over
+            </button>
+        </div>
+        
+    </div>
+
+    <script>
+        const grassData = {
+            'cyperus': {
+                scientificName: 'Genus <i>Cyperus</i>',
+                commonName: 'Nut grasses',
+                description: 'A subset of about 140 species of Queensland Cyperaceae. Annual and perennials, some introduced. Vary greatly in size, most with the triangular stem profile of Cyperaceae. Leaves are typically narrow and mostly from the base of the plant. Seed heads have a characteristic whorl of leaves at the base. Most prefer damp soils.'
+            },
+            'fimbristylis': {
+                scientificName: 'Genus <i>Fimbristylis</i>',
+                commonName: 'Fringe rushes',
+                description: 'A genus of about 80 species in Queensland. Annuals and perennials, some introduced. This is a sedge, not a grass. They vary greatly in size, most with the triangular stem profile of Cyperaceae. Leaves are typically narrow and mostly emerge at the base of the plant. Seed heads have spikelets (clusters of seeds) either singular or in irregular groups at the ends of stems. Most prefer damp soils.'
+            },
+            'cyperaceae': {
+                scientificName: 'Family <i>Cyperaceae</i>',
+                commonName: 'Sedges',
+                description: 'A large group of grass-like annual and perennial, mostly native species. Highly variable in size with stems that are triangular in cross-section. Most prefer damper locations though they can be found in a wide range of habitats.'
+            },
+             'melinis_minutiflora': {
+                scientificName: '<i>Melinis minutiflora</i>',
+                commonName: 'Molasses grass',
+                description: 'Introduced perennial. Plants (30-120cm tall) have hairy rooting runners up to 2m long. Leaves (5-20cm x 3-11mm) have a characteristic smell and feel. The seed head (6-30cm) is initially a narrow pink/red/purple branched spike that transitions in both shape and colour as it matures. Tolerant of a wide range of soils, slopes and disturbance, but largely limited in Queensland to within 100 km of the east coast.'
+            },
+            'capillipedium_spicigerum': {
+                scientificName: '<i>Capillipedium spicigerum</i>',
+                commonName: 'Scented top',
+                description: 'Native perennial tussock grass (100-150cm). Leaves (10-25cm x 5-8mm) are concentrated on stems rather than the base. The seed head is a panicle (10-25cm x 5-7cm) of purple seeds with a pleasant medicinal aroma when crushed. Prefers eucalypt woodland and forest.'
+            },
+            'melinis_repens': {
+                scientificName: '<i>Melinis repens</i>',
+                commonName: 'Red natal grass',
+                description: 'Annual or weakly perennial introduced species. Fairly erect tussocks (50-150cm). Leaves (3-30cm x 2-10mm) are at both the plant base and along the stem. The seed head is a distinctive 10-25cm x 3-5cm fluffy, red to white panicle. Prefers disturbed areas and lighter soils, less common in arid areas.'
+            },
+            'eragrostis': {
+                scientificName: 'Genus <i>Eragrostis</i>',
+                commonName: 'Love grasses',
+                description: 'About 60 Queensland species, introduced and natives, perennials and annuals. Highly variable sized tussock grasses (10-300cm, mostly <100cm). Leaves are generally narrow and specimens are often not very leafy. Seed heads are variable in shape and size but all have distinctive herringbone seed units (florets). Eragrostis is common across the state, and many species prefer disturbed, degraded locations and poorer soils.'
+            },
+            'megathyrsus_maximus': {
+                scientificName: '<i>Megathyrsus maximus</i>',
+                commonName: 'Green panic, Guinea grass',
+                description: 'Introduced perennial. Variable, but generally large, very robust and mostly erect tussocks (75-300cm). Leaves (12-40cm x 10-35mm) are yellow-green with a pronounced mid-vein and a very high leaf-to-stem ratio. The seed head is a large, densely seeded panicle (12-60cm). Prefers a wide range of habitats in higher rainfall areas, is shade tolerant, and avoids very heavy cracking clays and sands.'
+            },
+            'panicum': {
+                scientificName: 'Genus <i>Panicum</i>',
+                commonName: 'Panics',
+                description: '29 mostly native and perennial species in Queensland. Predominantly tussock grasses, size is variable but some are quite large (10-300cm). Leaf size is variable. The seed head is a distinctive panicle. Panicum species prefer a wide range of soils and habitats.'
+            },
+            'monachather_paradoxa': {
+                scientificName: '<i>Monachather paradoxa</i>',
+                commonName: 'Mulga oats',
+                description: 'Native perennial. Fairly erect tussock (30-50cm). Large tussocks (up to 18cm diameter) die from the inside out with swollen nodes on stems. Leaves (10-25cm x 5-9mm) are deep green with some long surface hairs, and emerge mostly from the plant base. The seed head is a branched spike with fairly distinctive oat-like seeds that open to leave two pointed white papery husks. Prefers red earths and sands, frequently associated with mulga.'
+            },
+            'eriachne': {
+                scientificName: 'Genus <i>Eriachne</i>',
+                commonName: 'Wanderrie',
+                description: 'Approximately 27 annual and perennial native species in Queensland. Generally erect tussock grasses (10-120cm) with wiry/hard stems. Most are not very leafy, with narrow leaves (15-35cm x 1-8mm). Seed heads are panicles (have branched branches) with characteristic seed husks. Occupy a range of habitats but are often more prolific and visible on shallow and less fertile soils.'
+            },
+            'sporobolus_caroli': {
+                scientificName: '<i>Sporobolus caroli</i>',
+                commonName: 'Fairy grass',
+                description: 'Native annual/perennial. Erect to spreading tussock grass (20-75cm). Leaves (3-20cm x 3-5mm) are rough. The seed head (8-15cm) has a distinctive shape and form. A good colonizer of disturbed and overgrazed sites with better clay and loam soils.'
+            },
+            'chloris': {
+                scientificName: 'Genus <i>Chloris</i>',
+                commonName: 'Chloris grasses',
+                description: 'Ten species of mostly native perennials and annuals. Tussock grasses highly variable in size (10-200cm) and some with runners. Leaves 15-50cm x 2-8mm. Seed heads are always digitate or subdigitate (linear branches all radiating from the top or near the top of the stem) with seeds along only one side of each branch. Variable in their habitat preferences, but the genus is very common across Queensland and a number of species are very common on roadsides and other disturbed areas.'
+            },
+            'bothriochloa': {
+                scientificName: 'Genus <i>Bothriochloa</i>',
+                commonName: 'Blue grasses',
+                description: 'Introduced and native perennials. Nine species in Queensland, mostly tussock grasses, two with runners, ranging from 15-200cm high. They have narrow leaves (5-50cm x 2-8mm) and in most species are at least slightly aromatic when crushed. Seed heads have 3-30 often upturned branches ~10cm long. Common across a wide range of habitats in Queensland\'s grazing land.'
+            },
+            'dichanthium': {
+                scientificName: 'Genus <i>Dichanthium</i>',
+                commonName: 'Blue grasses',
+                description: 'Eight mostly perennial, native species. Tussock grasses (10-150cm) that are erect or leaning to the point lower nodes touch the ground. Leaves are generally thin (5-30cm x 2-7mm). The seed head has one to many linear branches all emerging near the top of the stem. This group is found across a wide range of soil and vegetation types.'
+            },
+            'couch_grasses': {
+                scientificName: '<i>Cynodon dactylon</i> or <i>Brachyachne convergens</i>',
+                commonName: 'Couch Grasses',
+                description: 'This category includes common lawn-forming grasses.\n\nGreen Couch (Cynodon dactylon) is an introduced perennial lawn-forming species (5-40cm) with runners and fine pointed leaves. It prefers higher fertility and moister soils.\n\nNative Couch (Brachyachne convergens) is a native annual tussock grass (20-60cm), sometimes with runners. It prefers clay soils that are temporarily flooded.'
+            },
+            'digitaria': {
+                scientificName: 'Genus <i>Digitaria</i>',
+                commonName: 'Finger grasses',
+                description: '37 species in Queensland. Mostly native with a mix of annual and perennial species. Mostly tussock grasses (5-120cm), but some species have runners. Leaves 5-35cm. Seed heads have multiple linear branches in a digitate (all emerging at the tip of the stalk) or subdigitate (all emerging near the tip) arrangement. They occupy a range of habitats.'
+            },
+            'enteropogon': {
+                scientificName: 'Genus <i>Enteropogon</i>',
+                commonName: 'Windmill grasses',
+                description: 'Six perennial native species. Tussock grasses (20-100cm). Leaves of most species are narrow (5-30cm x 1-4mm). The seed head has linear branches emerging at or near the top of the stalk. Often found in shade and preferring savannas on sand or clay.'
+            },
+            'eulalia_aurea': {
+                scientificName: '<i>Eulalia aurea</i>',
+                commonName: 'Silky browntop',
+                description: 'Native perennial. Erect tussock grass 40-150cm high. Most recognized by the rich brown colour of the seed head. Leaves are 3-30cm x 2-6mm and often with a distinct white mid-vein. Widespread throughout Queensland except Cape York, it covers a wide range of soils but prefers less well-drained areas further inland.'
+            },
+            'astrebla': {
+                scientificName: 'Genus <i>Astrebla</i>',
+                commonName: 'Mitchell Grasses',
+                description: 'Perennial natives. These four species prefer an annual rainfall range of 250-550mm, and generally dominate on thinly timbered rolling downs with moderately fertile cracking clays and alluvial plains of western Queensland.'
+            },
+            'enneapogon': {
+                scientificName: 'Genus <i>Enneapogon</i>',
+                commonName: 'Bottle washers',
+                description: 'About 15 species in Queensland. All are native with a mix of perennials and annuals. The group is relatively uniform in appearance, mostly small to upright tussocks <60cm tall. Leaves are narrow, generally <4mm wide, and rough/hairy on many species. Common across Queensland except for Cape York and prefer lighter, well-drained soils.'
+            },
+            'cenchrus_ciliaris': {
+                scientificName: '<i>Cenchrus ciliaris</i>',
+                commonName: 'Buffel grass',
+                description: 'Introduced perennial. Highly variable but generally a deeply rooted, semi-erect tussock grass (10-150cm) with wiry stems and somewhat enlarged nodes. Leaves are flat, 3-30cm x 4-10mm. Seed head is a brushy spike (2-15cm x 1-2.5cm) covered in scratchy, burr-like seeds. A very high biomass pasture grass crossing a range of soils but dependent on high nutrient levels. More common where average annual rainfall > 350 mm.'
+            },
+            'sporobolus_rats_tail': {
+                scientificName: 'Genus <i>Sporobolus</i>',
+                commonName: 'Rat\'s tail grasses',
+                description: 'A group of 23 mostly native, annual and perennial species in Queensland. Mostly tussock grasses, highly variable in height (10-200cm). Rat\'s tail grasses are the best known Sporobolus grasses and include four weedy species. Their seed heads tend to be relatively long compared to the width.'
+            },
+            'aristida': {
+                scientificName: 'Genus <i>Aristida</i>',
+                commonName: 'Wire grasses',
+                description: 'Native, mostly perennial genus of about 50 species in Queensland. Size varies (10-150cm) but the general form is thin, woody stems and limited leaf on the plants. Seed heads vary but the seeds are easy to recognise. Widespread, and where dominant, indicates past overgrazing and degradation.'
+            },
+            'imperata_cylindrica': {
+                scientificName: '<i>Imperata cylindrica</i>',
+                commonName: 'Blady grass',
+                description: 'Perennial native. Tussocks are erect, up to 1.5m with often sharp, upturned underground runners (rhizomes). The seed head is a fluffy white cylindrical spike 5-20cm long. Leaves are mostly at the base and up to 100cm x 20mm, sharp-edged. Favours wet areas and depleted soils, and is resilient to fire.'
+            },
+            'tragus_australianus': {
+                scientificName: '<i>Tragus australianus</i>',
+                commonName: 'Small burr grass',
+                description: 'Annual native. Small (10-40cm) tussock grass with a flattened rosette of leaves with a few upright seed heads. Leaves (3-8cm x 5mm) are often crinkled and with hairy, spiny edges. The seed head is a distinctive single spike 5-10cm long with small hard burrs. Very widespread, prefers disturbed, overgrazed, and open areas.'
+            },
+            'dactyloctenium_radulans': {
+                scientificName: '<i>Dactyloctenium radulans</i>',
+                commonName: 'Button grass',
+                description: 'Native annual. Small, leafy, weakly rooted, sprawling tussocks to 30cm tall, with upcurved seed head stems. Leaves are tapered (2-20cm x 3-4mm), light green and crinkled/papery when hayed off. The seed head is a distinctive button shape. Prefers lighter soils and disturbed areas.'
+            },
+            'thyridolepis_mitchelliana': {
+                scientificName: '<i>Thyridolepis mitchelliana</i>',
+                commonName: 'Mulga mitchell',
+                description: 'Perennial native. Small tussocks (20-60cm) with hairy stems and nodes. Rigid, deep-green leaves (2-10cm x 5-8mm) are characteristic. The seed head (2-4cm long) is a distinctive spike. Present mostly on sandy and stony soils and generally associated with Mulga.'
+            },
+            'cymbopogon_refractus': {
+                scientificName: '<i>Cymbopogon refractus</i>',
+                commonName: 'Barb wire grass',
+                description: 'Perennial native tussock grass (30-150cm). Leaves (10-40cm x 1-4mm) have a strong lemony fragrance when crushed. The seed head (10-45cm long) has distinctive "barbed wire" shaped seed structures. Rare in drier western areas but crosses a wide range of soil and vegetation types.'
+            },
+            'cymbopogon_bombycinus': {
+                scientificName: '<i>Cymbopogon bombycinus</i>',
+                commonName: 'Silky oil grass',
+                description: 'Native perennial tussock (30-120cm). Leaves (15-40cm x 1-5mm) curl conspicuously as they dry. The seed head (6-40cm long) has multiple slightly drooping branches off a central axis and conspicuous white fluffy seeds protruding from leafy sheaths (spathes). Prefers sandy and stony soils, and eucalypt woodland.'
+            },
+            'iseilema': {
+                scientificName: 'Genus <i>Iseilema</i>',
+                commonName: 'Flinders grass',
+                description: 'Ten species in Queensland, all annual natives. Short (typically <50cm), fragile tussocks. Seed heads typically have a characteristic flattened, leafy appearance. Leaves are flat or folded along the midrib, mostly 2-25cm x 3-6mm. Most species strongly prefer cracking clays and associate closely with Mitchell grasses.'
+            },
+            'themeda': {
+                scientificName: 'Genus <i>Themeda</i>',
+                commonName: 'Kangaroo grass / Grader grass',
+                description: 'This category includes two common species with drooping, leafy clumps for seed heads.\n\nKangaroo Grass (T. triandra) is a perennial native. Its tussocks have a soft, weeping appearance and the seed heads are not obviously hairy.\n\nGrader Grass (T. quadrivalvis) is a robust annual, often found on roadsides. Its seed heads have characteristically hairy seeds.'
+            },
+            'heteropogon_contortus': {
+                scientificName: '<i>Heteropogon contortus</i>',
+                commonName: 'Black spear grass',
+                description: 'Native perennial. Tussocks (30-100cm) are generally leafy, with leaf sheaths folded along their length at the base of the plant. Leaves (2.5-30cm x 2-8mm) are bluey-green, reddening with age. The seed head is very distinctive, characterized by the presence of long (5-10cm) black, spear-like seeds. Found in a wide range of soils and habitats, but rare in heavy clays and poorly drained areas.'
+            },
+            'heteropogon_triticeus': {
+                scientificName: '<i>Heteropogon triticeus</i>',
+                commonName: 'Giant spear grass',
+                description: 'Native perennial. Large tussocks (100-160cm). Leaves (20-80cm x 3-16mm) have an obvious mid-vein. The seed head (9-15cm) stem extends well above the tussock, with long black bristles that tangle somewhat as they age. Prefers eucalypt forests and woodland.'
+            },
+            'triodia_hard': {
+                scientificName: '<i>Triodia</i>',
+                commonName: 'Hard Spinifex',
+                description: 'A group of 15 native perennials in Queensland. Stiff, dense tussock grasses often >1m across at the base and 20-200cm high. Leaves are stiff, pointed, and perennially green. Seed heads are typically on erect stems held well above the foliage. Found in a variety of arid and semi-arid habitats including rocky outcrops and sandy plains. Hard spinifex leaves are stiffer and lack a sticky resin.'
+            },
+            'triodia_soft': {
+                scientificName: '<i>Triodia</i>',
+                commonName: 'Soft Spinifex',
+                description: 'A group of 15 native perennials in Queensland. Stiff, dense tussock grasses. Soft spinifex has softer (though still relatively stiff) leaves that are generally sticky due to a resin they exude. Found in a variety of arid and semi-arid habitats.'
+            },
+            'couch_vegetative': {
+                scientificName: 'Lawn-Forming Grasses',
+                commonName: 'e.g., Couch grasses',
+                description: 'These grasses form low-growing, spreading lawns with runners.\n\nIndian Couch (Bothriochloa pertusa) has a distinct gingery aroma when its leaves are crushed.\n\nGreen Couch (Cynodon dactylon) is a common lawn species with no distinct aroma.'
+            },
+            'aromatic_vegetative': {
+                scientificName: 'Aromatic Grasses',
+                commonName: 'e.g., Blue grasses, Oil grasses',
+                description: 'Several grasses can be identified without a seed head by their distinct aroma when the leaves are crushed. Common scents include gingery/citrus (Blue grasses), lemony (Barb wire grass), citronella (Silky oil grass), and sweet molasses (Molasses grass).'
+            },
+            'keeled_vegetative': {
+                scientificName: 'Grasses with Keeled Sheaths',
+                commonName: 'e.g., Chloris, Black spear grass',
+                description: 'Some grasses can be identified by looking at the very base of the plant. A "keeled" sheath is one that is flattened and folded along its centre, like the keel of a boat. This feature is characteristic of Chloris grasses and Black spear grass, and can be useful when the plant is heavily grazed.'
+            },
+            'alloteropsis_semialata': {
+                scientificName: '<i>Alloteropsis semialata</i>',
+                commonName: 'Cockatoo grass',
+                description: 'Native perennial. Tussock grass (20-150cm), where the root point is several cm below ground. It has thick, silky leaf sheaths (the leaf part wrapped around the stem) that extend down to the rooting point. Leaves (10-50cm x 1-10mm) are at the base with an obvious midrib on the underside. Prefers light-textured soils.'
+            }
+        };
+
+
+        // Store the history of viewed keys
+        let keyHistory = ['mainKey'];
+
+        function showKey(keyId) {
+            document.querySelectorAll('.key-card').forEach(card => card.classList.remove('active'));
+            const nextCard = document.getElementById(keyId);
+            if (nextCard) {
+                nextCard.classList.add('active', 'fade-in');
+                setTimeout(() => nextCard.classList.remove('fade-in'), 500);
+                keyHistory.push(keyId);
+            }
+            updateButtons();
+        }
+
+        function showResult(key) {
+            document.querySelectorAll('.key-card').forEach(card => card.classList.remove('active'));
+            
+            const resultCard = document.getElementById('resultCard');
+            
+            const data = grassData[key];
+            if (data) {
+                document.getElementById('resultScientificName').innerHTML = data.scientificName;
+                document.getElementById('resultCommonName').innerHTML = data.commonName;
+                document.getElementById('resultDescription').textContent = data.description;
+            }
+
+            resultCard.classList.add('active', 'fade-in');
+            setTimeout(() => resultCard.classList.remove('fade-in'), 500);
+
+            keyHistory.push('resultCard');
+            updateButtons();
+        }
+
+        function goBack() {
+            if (keyHistory.length > 1) {
+                keyHistory.pop(); // Remove current view
+                const lastKey = keyHistory[keyHistory.length - 1]; // Get previous view
+                
+                document.querySelectorAll('.key-card').forEach(card => card.classList.remove('active'));
+                const prevCard = document.getElementById(lastKey);
+                if(prevCard) {
+                    prevCard.classList.add('active');
+                }
+                updateButtons();
+            }
+        }
+        
+        function updateButtons() {
+            const resetButton = document.getElementById('resetButton');
+            const backButton = document.getElementById('backButton');
+            if (keyHistory.length > 1) {
+                resetButton.classList.remove('hidden');
+                backButton.classList.remove('hidden');
+            } else {
+                resetButton.classList.add('hidden');
+                backButton.classList.add('hidden');
+            }
+        }
+
+        function resetKey() {
+            keyHistory = ['mainKey'];
+            showKey('mainKey');
+        }
+
+        // Initial state
+        document.addEventListener('DOMContentLoaded', () => {
+             document.querySelectorAll('.key-card').forEach(card => card.classList.remove('active'));
+             document.getElementById('mainKey').classList.add('active');
+             updateButtons();
+        });
+    </script>
+</body>
+</html>
+
